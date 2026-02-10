@@ -1,0 +1,9 @@
+{
+  "name": "dev-servers",
+  "version": "1.0.0",
+  "description": "Start, stop, and manage development servers across all projects with stable, non-conflicting port assignments",
+  "author": "Jose Diaz",
+  "autoDiscovery": true,
+  "skills": "skills/**/*.md",
+  "commands": "commands/**/*.md"
+}

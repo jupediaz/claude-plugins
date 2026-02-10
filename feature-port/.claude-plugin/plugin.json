@@ -1,0 +1,8 @@
+{
+  "name": "feature-port",
+  "version": "1.1.0",
+  "description": "Cross-project feature analysis, migration, and comparison. Analyzes features in any project, extracts their essence, ports them to other projects with full adaptation, and compares implementations side-by-side across projects.",
+  "author": {
+    "name": "Jose Diaz"
+  }
+}

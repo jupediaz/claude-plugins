@@ -1,0 +1,30 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Environment & Credentials
+.env
+.env.*
+!.env.example
+*credentials*
+*CREDENTIALS*
+*secrets*
+*SECRETS*
+
+# Cache
+cache/
+*.cache
+
+# Logs
+*.log
+
+# Screenshots
+screenshots/
+*.png
+*.jpg
+*.jpeg

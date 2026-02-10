@@ -1,0 +1,54 @@
+{
+  "name": "codelabs-plugins",
+  "version": "1.0.0",
+  "description": "Claude Code plugins for technical audits, virtual co-founders, feature porting, role empathy analysis, and dev server management",
+  "author": "Jose Diaz",
+  "homepage": "https://github.com/josediaz/claude-plugins",
+  "plugins": [
+    {
+      "id": "codelabs-advisors",
+      "name": "Codelabs Advisors",
+      "description": "Expert advisors and technical audits: SEO, security, performance, DNS/email, database, and pre-launch audits",
+      "version": "1.1.0",
+      "path": "codelabs-advisors",
+      "category": "quality",
+      "tags": ["audit", "security", "seo", "performance", "dns", "email", "database"]
+    },
+    {
+      "id": "virtual-cofounders",
+      "name": "Virtual Cofounders",
+      "description": "Team of 10 virtual co-founders (CTO, CFO, PM, QA, Security, SEO, Architect, Perf, UX) for business analysis and strategic decisions",
+      "version": "1.0.0",
+      "path": "virtual-cofounders",
+      "category": "business",
+      "tags": ["strategy", "analysis", "consulting", "business", "cofounders"]
+    },
+    {
+      "id": "role-empathy",
+      "name": "Role Empathy",
+      "description": "Deep role analysis with persona generation, UX validation per role, and competitive analysis for strategic decisions",
+      "version": "1.0.0",
+      "path": "role-empathy",
+      "category": "design",
+      "tags": ["ux", "personas", "roles", "empathy", "competitive-analysis"]
+    },
+    {
+      "id": "feature-port",
+      "name": "Feature Port",
+      "description": "Cross-project feature analysis, migration, and comparison. Analyze, extract, and port features between projects",
+      "version": "1.1.0",
+      "path": "feature-port",
+      "category": "productivity",
+      "tags": ["migration", "features", "analysis", "comparison", "porting"]
+    },
+    {
+      "id": "dev-servers",
+      "name": "Dev Servers",
+      "description": "Start, stop, and manage development servers with stable, non-conflicting port assignments across projects",
+      "version": "1.0.0",
+      "path": "dev-servers",
+      "category": "productivity",
+      "tags": ["servers", "development", "ports", "services"]
+    }
+  ]
+}

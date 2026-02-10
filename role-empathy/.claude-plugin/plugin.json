@@ -1,0 +1,12 @@
+{
+  "name": "role-empathy",
+  "version": "1.0.0",
+  "description": "Role empathy system for building user-centered features. Analyzes user roles, generates persona documents, validates UX per role, and ensures every feature is designed from the perspective of who uses it.",
+  "author": {
+    "name": "José Díaz"
+  },
+  "autoDiscovery": true,
+  "skills": "skills/**/*.md",
+  "hooks": "hooks/**/*.md",
+  "agents": "agents/**/*.md"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "virtual-cofounders",
+  "version": "1.0.0",
+  "description": "Virtual co-founders providing business analysis, technical guidance, and strategic decision-making support",
+  "author": {
+    "name": "José Díaz",
+    "email": "jose@codelabs.studio"
+  }
+}

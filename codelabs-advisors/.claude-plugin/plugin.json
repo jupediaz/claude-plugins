@@ -1,0 +1,9 @@
+{
+  "name": "codelabs-advisors",
+  "version": "1.1.0",
+  "description": "Expert advisors and technical audits for web projects - SEO, security, performance, email deliverability, and strategic consulting",
+  "author": "José Díaz",
+  "autoDiscovery": true,
+  "skills": "skills/**/*.md",
+  "commands": "commands/**/*.md"
+}
