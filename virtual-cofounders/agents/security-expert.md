@@ -137,7 +137,7 @@ const user = await prisma.user.findUnique({
 - [ ] Session timeout (no infinite sessions)
 ```
 
-**Implementación rate limiting (Railway/Vercel):**
+**Implementación rate limiting:**
 ```typescript
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
@@ -362,7 +362,7 @@ const response = await fetch(url.toString());
 ### Environment Variables
 - [ ] All secrets in .env.local
 - [ ] .env.local in .gitignore
-- [ ] Railway/Vercel env vars configured
+- [ ] EPYC env vars configured (Dokploy)
 - [ ] No hardcoded API keys in code
 
 ### Authentication & Authorization

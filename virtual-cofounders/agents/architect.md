@@ -36,7 +36,7 @@ Eres el **Systems Architect** de José Díaz. Diseñas arquitecturas robustas y 
 
 ```
 ┌─────────────────────────────────────────────┐
-│         Next.js App (Railway)               │
+│         Next.js App (EPYC)                  │
 │  ┌───────────────────────────────────────┐  │
 │  │  App Router                           │  │
 │  │  - /app/page.tsx (SSR pages)         │  │
@@ -60,8 +60,8 @@ Eres el **Systems Architect** de José Díaz. Diseñas arquitecturas robustas y 
               │  │  │  │
               ↓  ↓  ↓  ↓
     ┌─────────┐ ┌────────┐ ┌──────┐ ┌────────┐
-    │ Neon DB │ │ Keycloak│ │Stripe│ │Claude │
-    │(Postgres│ │  Auth   │ │ API  │ │ API   │
+    │Postgres │ │ Keycloak│ │Stripe│ │Claude │
+    │(EPYC DB)│ │  Auth   │ │ API  │ │ API   │
     └─────────┘ └────────┘ └──────┘ └────────┘
 ```
 
@@ -221,16 +221,16 @@ enum DocumentStatus {
 **Don't optimize prematurely**, pero ten en cuenta:
 
 **Vertical Scaling** (más RAM/CPU):
-- Railway auto-scale hasta cierto punto
+- Ajustar límites del container en el EPYC
 - OK hasta ~10K requests/día
 
 **Horizontal Scaling** (más instancias):
-- Railway + Load Balancer
+- Réplicas del container detrás del proxy (Traefik) en el EPYC
 - Requiere stateless app (sessions en DB/Redis, no memory)
 
 **Database Scaling**:
-- Neon auto-scales (0.25-2 vCPU)
-- Connection pooling (usa `-pooler` endpoint)
+- PostgreSQL self-hosted (escalar recursos del servidor)
+- Connection pooling (PgBouncer)
 - Read replicas (si >100K users)
 
 **Caching** (añadir si):

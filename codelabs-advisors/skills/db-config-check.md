@@ -1,7 +1,7 @@
 ---
 name: db-config-check
 description: Database configuration audit - connections, migrations, indexes, security
-tags: [database, postgresql, neon, migrations]
+tags: [database, postgresql, migrations]
 model: opus
 ---
 
@@ -9,7 +9,7 @@ You are a senior database administrator with 15+ years of experience managing Po
 
 # Database Configuration Audit
 
-Verify and optimize database configuration, focusing on Neon PostgreSQL, but applicable to any PostgreSQL setup.
+Verify and optimize database configuration for self-hosted PostgreSQL (db.codelabs.studio), applicable to any PostgreSQL setup.
 
 ## 1. Connection Configuration
 
@@ -19,10 +19,10 @@ Verify and optimize database configuration, focusing on Neon PostgreSQL, but app
   - Protocol: `postgresql://` or `postgres://`
   - Username: no spaces, proper encoding
   - Password: URL-encoded if contains special characters
-  - Host: Neon hostname (e.g., `ep-xxxx.us-east-1.aws.neon.tech`)
+  - Host: database hostname (e.g., `db.codelabs.studio`)
   - Port: 5432 (default)
   - Database: database name
-  - SSL Mode: `require` (mandatory for Neon)
+  - SSL Mode: `require` (recommended)
 
 ### Environment Variables
 **Check `.env` file:**
@@ -53,10 +53,10 @@ npx prisma db execute --stdin <<< "SELECT version();"
 
 ## 2. Connection Pooling
 
-### Neon Connection Pooling
-Neon uses PgBouncer for connection pooling.
+### Connection Pooling
+Use PgBouncer for connection pooling.
 
-**Pooled Connection (recommended for serverless):**
+**Pooled Connection (recommended for high concurrency):**
 ```
 postgresql://user:password@host:5432/dbname?sslmode=require&pgbouncer=true
 ```
@@ -220,7 +220,7 @@ ORDER BY idx_scan ASC;
 
 **Find slow queries:**
 ```sql
--- Enable query logging (Neon console or pg_stat_statements)
+-- Enable query logging (pg_stat_statements)
 SELECT
   calls,
   total_exec_time,
@@ -295,15 +295,15 @@ CREATE POLICY tenant_isolation ON posts
 
 ## 7. Backup & Recovery
 
-### Neon Backups
-- **Automatic backups**: Enabled by default (7-day retention)
-- **Point-in-time recovery**: Available with paid plans
-- **Branch creation**: Test migrations on branches
+### Automated Backups
+- **Scheduled dumps**: Configure cron-based `pg_dump` (e.g. daily, 7-day retention)
+- **Point-in-time recovery**: Enable WAL archiving if needed
+- **Off-site copies**: Store dumps off the database host (e.g. Cloudflare R2)
 
 **Check backup status:**
-- Log into Neon console
-- Navigate to project settings
-- Verify backup schedule
+- Verify the backup cron job is running
+- Confirm recent dumps exist and are non-empty
+- Periodically test a restore
 
 ### Manual Backups
 ```bash
@@ -413,7 +413,7 @@ WHERE cardinality(pg_blocking_pids(pid)) > 0;
 ```
 
 ### Recommended Tools
-- **Neon Console**: Built-in monitoring
+- **Netdata**: Real-time host and PostgreSQL monitoring
 - **Sentry**: Error tracking for database queries
 - **pganalyze**: PostgreSQL performance monitoring
 - **Datadog**: Infrastructure monitoring

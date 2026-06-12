@@ -97,9 +97,9 @@ Muestra el equipo completo de cofundadores virtuales con detalles de cada expert
 ```
 Frontend: Next.js 14 App Router, TypeScript, Tailwind CSS, shadcn/ui
 Backend: Next.js API Routes, Prisma ORM
-Database: Neon PostgreSQL (serverless)
+Database: PostgreSQL (self-hosted, db.codelabs.studio)
 Auth: Keycloak @ auth.codelabs.studio
-Deploy: Railway
+Deploy: EPYC server (Dokploy + docker-compose)
 Email: Mailcow @ mail.codelabs.studio
 Payments: Stripe
 Storage: Cloudflare R2

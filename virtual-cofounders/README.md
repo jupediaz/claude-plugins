@@ -117,8 +117,8 @@ El plugin lee automáticamente:
 
 - **Frontend**: Next.js 14 App Router + TypeScript + Tailwind CSS
 - **Backend**: Next.js API Routes (FastAPI para Python heavy)
-- **Database**: Neon PostgreSQL (serverless)
-- **Hosting**: Railway (apps), Vercel (static), Hetzner VPS (services)
+- **Database**: PostgreSQL (self-hosted, db.codelabs.studio)
+- **Hosting**: EPYC server (Dokploy + docker-compose, todos los servicios)
 - **Auth**: Keycloak @ auth.codelabs.studio
 - **Email**: Mailcow @ mail.codelabs.studio
 - **Payments**: Stripe
@@ -160,4 +160,4 @@ Los agentes son:
 - El contexto de proyectos se carga automáticamente al inicio de sesión
 - Los agentes pueden invocar a otros agentes según necesidad
 - Todos los análisis son específicos para tu stack y constrains
-- Los agentes conocen tu infraestructura (Keycloak, Mailcow, Neon, etc.)
+- Los agentes conocen tu infraestructura (Keycloak, Mailcow, PostgreSQL self-hosted, EPYC, etc.)

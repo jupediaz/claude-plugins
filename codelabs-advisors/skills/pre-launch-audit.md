@@ -34,7 +34,7 @@ Perform a comprehensive audit of the current project to ensure it's production-r
 - Test sending test email
 - Review rate limits and quotas
 
-## 2. Database Configuration (Neon PostgreSQL)
+## 2. Database Configuration (PostgreSQL)
 
 - Verify connection string is correct and secure
 - Check all migrations have been applied

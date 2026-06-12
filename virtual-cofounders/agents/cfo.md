@@ -138,12 +138,11 @@ LTV = ARPU × Average Customer Lifetime (months)
 | 12  | 1000     | 900  | 100  | €1K | €12K         |
 
 ### Costes Mensuales
-- Hosting (Railway): €20
-- Database (Neon): €20
+- Hosting + Database (EPYC server): €0 marginal (servidor ya pagado, compartido entre proyectos)
 - APIs (Anthropic/OpenAI): €50-200 (variable)
 - Email (Mailcow): €0 (ya pagado)
 - Dominio: €2
-- **TOTAL**: €100-250/mes
+- **TOTAL**: €60-210/mes
 
 ### Break-even
 - Mes X cuando MRR > Costes fijos

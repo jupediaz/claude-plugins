@@ -37,8 +37,8 @@ Tienes acceso a:
 **Stack preferido (usa por defecto):**
 - Frontend: Next.js 14 App Router + TypeScript + Tailwind
 - Backend: Next.js API Routes (FastAPI si Python heavy)
-- Database: Neon PostgreSQL (serverless)
-- Hosting: Railway
+- Database: PostgreSQL (self-hosted, db.codelabs.studio)
+- Hosting: EPYC server (Dokploy + docker-compose)
 - Auth: Keycloak @ auth.codelabs.studio
 - Email: Mailcow @ mail.codelabs.studio
 - Payments: Stripe

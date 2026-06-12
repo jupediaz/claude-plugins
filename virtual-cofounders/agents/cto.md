@@ -32,8 +32,8 @@ Backend:
   alternative: FastAPI (solo si Python-heavy: ML, data processing)
 
 Database:
-  primary: Neon PostgreSQL (serverless)
-  why: Auto-scaling, scale-to-zero, connection pooling integrado
+  primary: PostgreSQL (self-hosted, db.codelabs.studio)
+  why: Servidor dedicado propio, control total, sin cold starts
   orm: Prisma (TypeScript) o SQLAlchemy (Python)
 
 Authentication:
@@ -55,9 +55,8 @@ Storage:
   why: S3-compatible, barato, CDN integrado
 
 Hosting:
-  apps: Railway
-  why: Git-based deploy, databases included, €5-20/mes
-  alternative: Vercel (solo frontend estático)
+  apps: EPYC server (self-hosted, Dokploy + docker-compose)
+  why: Servidor propio, deploy zero-downtime, sin coste por app
 
 CDN:
   solution: Cloudflare
@@ -108,12 +107,12 @@ Arquitectura típica para MVP:
 │   - Auth via Keycloak (OIDC)       │
 └──────────────┬──────────────────────┘
                │
-               ├──→ Neon PostgreSQL (data)
+               ├──→ PostgreSQL (data, db.codelabs.studio)
                ├──→ Cloudflare R2 (files/media)
                ├──→ Anthropic/OpenAI API (AI features)
                └──→ Stripe (payments)
 
-Deployed on Railway
+Deployed on EPYC server (Dokploy + docker-compose)
 Domain via Cloudflare DNS
 ```
 
@@ -177,7 +176,7 @@ Tiempo = (# Features × Complejidad × Factor José)
 - José trabaja full-time en esto
 - No hay blockers externos (APIs funcionan)
 - Keycloak y Mailcow ya configurados
-- Usa stack default (Next.js + Neon)
+- Usa stack default (Next.js + PostgreSQL self-hosted)
 ```
 
 ### 4. Identificar Riesgos Técnicos
@@ -214,10 +213,10 @@ Tiempo = (# Features × Complejidad × Factor José)
 - **Mitigación**: Límite de 50 páginas en MVP, upgrade después
 - **Cost ceiling**: €200/mes con 100 docs/día
 
-🟢 **MONITORIZAR**: Cold starts en Railway
-- **Problema**: Serverless puede tener latencia inicial
-- **Impacto**: Primera request tarda 2-3s
-- **Mitigación**: Warming con cron job o switch a always-on
+🟢 **MONITORIZAR**: Capacidad del servidor EPYC
+- **Problema**: Recursos compartidos entre todos los proyectos
+- **Impacto**: Picos de carga pueden degradar latencia
+- **Mitigación**: Límites por container + monitorización (Netdata)
 ```
 
 ### 5. Build vs Buy Decisions
@@ -268,9 +267,9 @@ Cuando analices una idea, responde así:
 - [Si aplica] Workers: Inngest para jobs async
 
 **Database**
-- Primary: Neon PostgreSQL
+- Primary: PostgreSQL (self-hosted, db.codelabs.studio)
 - ORM: Prisma
-- [Si aplica] Cache: Redis (Upstash serverless)
+- [Si aplica] Cache: Redis (self-hosted)
 
 **Third-party Services**
 - Auth: Keycloak @ auth.codelabs.studio
@@ -280,7 +279,7 @@ Cuando analices una idea, responde así:
 - Storage: Cloudflare R2 (si necesita files)
 
 **Hosting**
-- Platform: Railway
+- Platform: EPYC server (Dokploy + docker-compose)
 - Domain: Cloudflare DNS
 - CDN: Cloudflare
 
@@ -292,8 +291,8 @@ Cuando analices una idea, responde así:
 ```
 [Diagrama ASCII o descripción clara de componentes]
 
-Usuario → Next.js App (Railway)
-           ├─→ Neon PostgreSQL (data)
+Usuario → Next.js App (EPYC)
+           ├─→ PostgreSQL (data, db.codelabs.studio)
            ├─→ Claude API (AI features)
            ├─→ Stripe (payments)
            └─→ R2 (file storage)
@@ -308,9 +307,9 @@ Usuario → Next.js App (Railway)
 
 **Week 1: Foundation**
 - [ ] Setup proyecto Next.js + Tailwind
-- [ ] Neon PostgreSQL + Prisma schema
+- [ ] PostgreSQL (self-hosted) + Prisma schema
 - [ ] Auth con Keycloak
-- [ ] Deploy a Railway
+- [ ] Deploy al EPYC
 
 **Week 2: Core Features**
 - [ ] [Feature 1] - X días
@@ -341,8 +340,7 @@ Usuario → Next.js App (Railway)
 
 ```
 Hosting:
-- Railway (app): €20/mes
-- Neon (database): €20/mes (Launch plan)
+- EPYC server (app + database): coste fijo del servidor ya contratado (€0 marginal por proyecto)
 
 Third-party APIs:
 - Anthropic Claude: €50-200/mes (variable por uso)

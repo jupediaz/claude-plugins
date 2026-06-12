@@ -329,9 +329,9 @@ Cada agente es especialista en su área. Puedes invocarlos con `/convocar [agent
 **Stack Default** (José's preferences):
 - Frontend: Next.js 14 App Router, TypeScript, Tailwind
 - Backend: Next.js API Routes
-- Database: Neon PostgreSQL (serverless)
+- Database: PostgreSQL (self-hosted, db.codelabs.studio)
 - Auth: Keycloak @ auth.codelabs.studio
-- Deploy: Railway
+- Deploy: EPYC server (Dokploy + docker-compose)
 - Email: Mailcow @ mail.codelabs.studio
 
 **Cuándo invocar**:
@@ -639,7 +639,7 @@ Este archivo contiene:
       "stack": {
         "frontend": ["Next.js 14 App Router", "TypeScript", "Tailwind CSS"],
         "backend": ["Next.js API Routes"],
-        "database": ["Neon PostgreSQL"]
+        "database": ["PostgreSQL (self-hosted)"]
       },
       "notes": "Descripción del proyecto"
     }
@@ -748,17 +748,17 @@ Cada agente tiene su `.md` en `~/.claude/plugins/virtual-cofounders/agents/`:
 **Preferido** (usado por defecto):
 - Frontend: Next.js 14 App Router, React, TypeScript, Tailwind CSS, shadcn/ui
 - Backend: Next.js API Routes, Prisma ORM
-- Database: Neon PostgreSQL (serverless)
+- Database: PostgreSQL (self-hosted, db.codelabs.studio)
 - Auth: Keycloak @ auth.codelabs.studio
 - Email: Mailcow @ mail.codelabs.studio
-- Deploy: Railway
+- Deploy: EPYC server (Dokploy + docker-compose)
 - Payments: Stripe
 - Storage: Cloudflare R2
 - AI: Claude API (Anthropic)
 
 **Alternativas consideradas**:
 - FastAPI (Python, para heavy data processing)
-- Supabase (alternativa a Neon + auth)
+- Supabase (alternativa todo-en-uno con auth, si se necesita)
 
 ---
 

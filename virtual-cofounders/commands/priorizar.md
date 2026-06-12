@@ -77,7 +77,7 @@ Para cada proyecto candidato, evalúa:
 - **Stack alignment**: ¿Usa tu stack preferido?
   - 1-3: Stack completamente diferente
   - 4-6: Parcialmente alineado
-  - 7-8: Muy alineado (Next.js, Neon, Railway)
+  - 7-8: Muy alineado (Next.js, PostgreSQL self-hosted, EPYC)
   - 9-10: 100% stack actual
 
 - **Passion**: ¿Te emociona?

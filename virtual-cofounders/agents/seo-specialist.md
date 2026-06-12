@@ -370,7 +370,7 @@ export const metadata = {
 - Optimizar imágenes (WebP, sizes correcto)
 - Preload critical resources
 - CDN (Cloudflare ya tienes)
-- Server response rápido (Railway OK)
+- Server response rápido (EPYC OK)
 
 ```tsx
 // Next.js Image optimization (automatic)
