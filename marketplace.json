@@ -1,9 +1,9 @@
 {
   "name": "codelabs-plugins",
   "version": "1.0.0",
-  "description": "Claude Code plugins for technical audits, virtual co-founders, feature porting, role empathy analysis, and dev server management",
+  "description": "ARCHIVED 2026-07-11 (frozen Feb/Mar 2026 snapshot, no active installer). Superseded by ~/.claude/plugins/ (codelabs-toolkit, codelabs-cofounder, codelabs-dev-servers, codelabs-feature-port, codelabs-role-empathy). See README.md.",
   "author": "Jose Diaz",
-  "homepage": "https://github.com/josediaz/claude-plugins",
+  "homepage": "http://100.126.7.116:3300/jose/claude-plugins",
   "plugins": [
     {
       "id": "codelabs-advisors",
