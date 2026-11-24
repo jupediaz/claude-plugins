@@ -1,9 +1,11 @@
 {
   "name": "dev-servers",
-  "version": "1.0.0",
-  "description": "Start, stop, and manage development servers across all projects with stable, non-conflicting port assignments",
-  "author": "Jose Diaz",
+  "version": "4.0.0",
+  "description": "Start, stop, and manage development servers with stable port assignments and automatic HTTPS dev domain routing via Caddy reverse proxy",
+  "author": {
+    "name": "Jose Diaz",
+    "email": "jose@codelabs.studio"
+  },
   "autoDiscovery": true,
-  "skills": "skills/**/*.md",
-  "commands": "commands/**/*.md"
+  "skills": "skills/**/*.md"
 }
